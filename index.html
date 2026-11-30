@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Kaique Lopes — Front-End Dev & UX/UI</title>
+    <meta name="description" content="Kaique Lopes — desenvolvedor front-end e UX/UI designer. Sites, landing pages e lojas virtuais em HTML, CSS e JavaScript puro, rápidos e responsivos.">
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kaique Lopes — Front-End Dev & UX/UI">
+    <meta property="og:description" content="Interfaces modernas, do design ao código. Sem frameworks, com foco em resultado.">
+    <meta property="og:image" content="https://okaiquelopes.vercel.app/css/imgs/Kaique-8.jpg">
+    <meta property="og:url" content="https://okaiquelopes.vercel.app/">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="css/imgs/LogoK - SVG.svg" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a class="skip" href="#main">Pular para o conteúdo</a>
+
+    <!-- ══════════════ NAVEGAÇÃO ══════════════ -->
+    <header class="nav" id="nav">
+        <div class="dock">
+            <a class="dock-brand" href="#home" aria-label="Kaique Lopes — início">Kaique Lopes</a>
+
+            <nav class="dock-links" id="dockLinks" aria-label="Principal">
+                <span class="dock-pill" aria-hidden="true"></span>
+                <a href="#about">Sobre</a>
+                <a href="#projetos">Projetos</a>
+                <a href="#processo">Processo</a>
+                <a href="#alem-da-tela">Casa OPOCA</a>
+                <a href="#budget-section">Orçamento</a>
+            </nav>
+
+            <div class="dock-end">
+                <button type="button" class="nav-ic" data-cmdk-open aria-haspopup="dialog" aria-label="Buscar no site (Ctrl K)">
+                    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </button>
+                <a class="nav-cta" href="#contato-section">Contato</a>
+                <button type="button" class="nav-burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu" id="menu" aria-hidden="true">
+        <nav class="menu-in" aria-label="Menu">
+            <a href="#about">Sobre</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#processo">Processo</a>
+            <a href="#alem-da-tela">Casa OPOCA</a>
+            <a href="#testimonials">Depoimentos</a>
+            <a href="#faq">Perguntas</a>
+            <a href="#budget-section">Orçamento</a>
+            <a href="#contato-section">Contato</a>
+        </nav>
+    </div>
+
+    <main id="main">
+
+        <!-- ══════════════ HERO + RETRATO (sequência fixa ao rolar) ══════════════ -->
+        <section class="pin dark" id="home" aria-label="Apresentação">
+            <div class="pin-stage" id="pinStage">
+
+                <div class="hero-copy">
+                    <p class="hero-status fx" style="--d:.05s"><span class="dot" aria-hidden="true"></span>Disponível para projetos</p>
+                    <p class="hero-name fx" style="--d:.12s">Kaique Lopes</p>
+                    <h1 class="hero-title" data-split aria-label="Interfaces modernas, do design ao código.">Interfaces modernas,<br class="br-d"> <span class="dim">do design ao código.</span></h1>
+                    <p class="hero-sub fx" style="--d:.85s">Desenvolvedor front-end e designer de interfaces. Sites, landing pages e lojas virtuais em HTML, CSS e JavaScript puro, rápidos e responsivos.</p>
+                    <div class="hero-cta fx" style="--d:1s">
+                        <a class="btn" href="#projetos">Ver projetos</a>
+                        <a class="more" href="docs/Kaique-Lopes-CV.pdf" target="_blank" rel="noopener noreferrer" data-cv-open aria-haspopup="dialog">Ver currículo</a>
+                    </div>
+                    <span class="hero-scroll" aria-hidden="true"><i></i></span>
+                </div>
+
+                <div class="pin-portrait">
+                    <figure class="pin-photo">
+                        <img src="css/imgs/Kaique-hero.jpg" alt="Kaique Lopes sorrindo enquanto trabalha no notebook" width="1365" height="2048" fetchpriority="high" decoding="async">
+                    </figure>
+                    <div class="pin-copy">
+                        <p class="pin-kicker">antes de tudo, pessoas</p>
+                        <h2 class="pin-text" id="pinText" data-split aria-label="Escrevo código pra que alguém sinta que aquilo foi feito pra ela.">Escrevo código pra que alguém sinta que aquilo foi feito pra ela.</h2>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ══════════════ SOBRE ══════════════ -->
+        <section class="sec dark about" id="about">
+            <div class="wrap">
+                <p class="eyebrow rv">Sobre</p>
+                <p class="about-lead h-md rv">Sou Kaique Lopes, desenvolvedor e designer de interfaces. <span class="dim">Gosto de transformar ideias em coisas que funcionam e, principalmente, que fazem sentido para quem está do outro lado da tela.</span></p>
+
+                <div class="about-grid">
+                    <div class="about-text rv">
+                        <p>Meu trabalho mistura código, design e curiosidade. Hoje, atuo como desenvolvedor na <strong>Knob Tecnologia</strong> e também faço parte da <strong>Casa OPOCA</strong>, onde trabalho com educação tecnológica e coordenação de produção e integração de projetos.</p>
+                        <p>Entre criar, ensinar e resolver problemas, sigo explorando tudo que a tecnologia pode tornar possível.</p>
+                        <p class="about-close">No fim, tecnologia é só a ferramenta. O que me interessa é o que a gente consegue fazer com ela.</p>
+                    </div>
+
+                    <ul class="about-list rv">
+                        <li><span>01</span>Construção de sites, sistemas e experiências digitais</li>
+                        <li><span>02</span>Design de interfaces e soluções visuais</li>
+                        <li><span>03</span>Educação tecnológica e formação na Casa OPOCA</li>
+                        <li><span>04</span>Produção, coordenação e integração de projetos</li>
+                    </ul>
+                </div>
+
+                <div class="about-actions rv">
+                    <a class="btn" href="#budget-section">Solicitar orçamento</a>
+                    <a class="more" href="https://wa.me/5515996916423" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ PROJETOS ══════════════ -->
+        <section class="sec light" id="projetos">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="eyebrow rv">Projetos</p>
+                    <h2 class="h-lg rv">Trabalhos recentes.<br><span class="dim">Feitos em código puro.</span></h2>
+                    <p class="lead rv">Todos os projetos abaixo foram construídos em HTML, CSS e JavaScript puro — sem frameworks.</p>
+                </header>
+
+                <ol class="bento">
+                    <li class="tile t-a is-white rv">
+                        <a class="tile-link" href="https://www.bucchinoautorale.com.br/" data-project="bucchino" data-date="Mai 2025" target="_blank" rel="noopener noreferrer">
+                            <div class="tile-txt"><span class="tile-when">Mai 2025</span><h3>Bucchino Autorale</h3><p>Site institucional e loja virtual reunidos em um só endereço.</p></div>
+                            <div class="tile-shot"><img src="css/imgs/bucchino.png" alt="" loading="lazy"></div>
+                            <span class="tile-plus" aria-hidden="true"></span>
+                            <span class="sr-only">Ver detalhes do projeto</span>
+                        </a>
+                    </li>
+                    <li class="tile t-b is-black rv" style="--d:.08s">
+                        <a class="tile-link" href="https://dancadivina.com.br/" data-project="dancadivina" data-date="Ago 2026" target="_blank" rel="noopener noreferrer">
+                            <div class="tile-txt"><span class="tile-when">Ago 2026</span><h3>Dança Divina Integrativa</h3><p>Landing page feita para apresentar e lançar cursos com clareza.</p></div>
+                            <div class="tile-shot"><img src="css/imgs/dancadivina.png" alt="" loading="lazy"></div>
+                            <span class="tile-plus" aria-hidden="true"></span>
+                            <span class="sr-only">Ver detalhes do projeto</span>
+                        </a>
+                    </li>
+                    <li class="tile t-c is-black rv">
+                        <a class="tile-link" href="https://okaiquelopes.github.io/gustavocollins/" data-project="gustavocollins" data-date="Ago 2026" target="_blank" rel="noopener noreferrer">
+                            <div class="tile-txt"><span class="tile-when">Ago 2026</span><h3>Gustavo Collins Fotografia</h3><p>Um portfólio que deixa a fotografia ser a protagonista.</p></div>
+                            <div class="tile-shot"><img src="css/imgs/gustavocolins.png" alt="" loading="lazy"></div>
+                            <span class="tile-plus" aria-hidden="true"></span>
+                            <span class="sr-only">Ver detalhes do projeto</span>
+                        </a>
+                    </li>
+                    <li class="tile t-d is-white rv" style="--d:.08s">
+                        <a class="tile-link" href="https://okaiquelopes.github.io/lrsonorizacao/" data-project="lrsonorizacao" data-date="Jun 2026" target="_blank" rel="noopener noreferrer">
+                            <div class="tile-txt"><span class="tile-when">Jun 2026</span><h3>LR Sonorização</h3><p>Landing page direta para apresentar o serviço e gerar contato.</p></div>
+                            <div class="tile-shot"><img src="css/imgs/lrsom.png" alt="" loading="lazy"></div>
+                            <span class="tile-plus" aria-hidden="true"></span>
+                            <span class="sr-only">Ver detalhes do projeto</span>
+                        </a>
+                    </li>
+                    <li class="tile t-e is-white rv">
+                        <a class="tile-link" href="https://knobtecnologia.com/powerpro/index.html" data-project="powerpro" data-date="Set 2025" target="_blank" rel="noopener noreferrer">
+                            <div class="tile-txt"><span class="tile-when">Set 2025</span><h3>PowerPro</h3><p>Landing page para apresentar a plataforma no-code com objetividade.</p></div>
+                            <div class="tile-shot"><img src="css/imgs/powerpro.png" alt="" loading="lazy"></div>
+                            <span class="tile-plus" aria-hidden="true"></span>
+                            <span class="sr-only">Ver detalhes do projeto</span>
+                        </a>
+                    </li>
+                    <li class="tile t-f is-black rv" style="--d:.08s">
+                        <a class="tile-link" href="https://knobtecnologia.com/solar" data-project="knobsolar" data-date="Set 2025" target="_blank" rel="noopener noreferrer">
+                            <div class="tile-txt"><span class="tile-when">Set 2025</span><h3>Knob Solar</h3><p>A presença institucional da Knob Solar na web.</p></div>
+                            <div class="tile-shot"><img src="css/imgs/knobsolar.png" alt="" loading="lazy"></div>
+                            <span class="tile-plus" aria-hidden="true"></span>
+                            <span class="sr-only">Ver detalhes do projeto</span>
+                        </a>
+                    </li>
+                </ol>
+
+                <p class="more-row rv"><a class="more" href="https://github.com/oKaiquelopes" target="_blank" rel="noopener noreferrer">Ver mais no GitHub</a></p>
+            </div>
+        </section>
+
+        <!-- ══════════════ PROCESSO ══════════════ -->
+        <section class="sec dark" id="processo">
+            <div class="wrap proc">
+                <div class="proc-side">
+                    <p class="eyebrow rv">Processo</p>
+                    <h2 class="h-lg rv">Do briefing<br><span class="dim">ao site no ar.</span></h2>
+                    <p class="lead rv">Cada projeto passa pelas mesmas seis etapas, nessa ordem, sem atalho. É isso que separa um site com cara de profissional de um site que só “deu pra fazer”.</p>
+                    <div class="proc-meter rv" aria-hidden="true">
+                        <span class="proc-count" id="procCount">01 / 06</span>
+                        <span class="proc-bar"><i id="procFill"></i></span>
+                    </div>
+                </div>
+
+                <ol class="proc-list">
+                    <li class="step on">
+                        <div class="step-head"><span class="step-n">01</span><span class="step-time">1–2 dias</span></div>
+                        <h3>Descoberta &amp; Briefing</h3>
+                        <p>Entendo o projeto, o público e os objetivos de negócio antes de escrever qualquer linha de código. Sem isso, até o site mais bonito erra o alvo.</p>
+                        <ul class="chips"><li>Reunião de briefing</li><li>Escopo e mapa de conteúdo</li></ul>
+                    </li>
+                    <li class="step">
+                        <div class="step-head"><span class="step-n">02</span><span class="step-time">2–4 dias</span></div>
+                        <h3>Direção Visual</h3>
+                        <p>Defino wireframes, paleta e tipografia alinhados à identidade da marca — a estética que o seu público vai passar a associar ao seu negócio.</p>
+                        <ul class="chips"><li>Wireframes das páginas</li><li>Direção visual e paleta</li></ul>
+                    </li>
+                    <li class="step">
+                        <div class="step-head"><span class="step-n">03</span><span class="step-time">1–3 dias</span></div>
+                        <h3>Protótipo &amp; Aprovação</h3>
+                        <p>Você vê o layout completo antes de eu programar uma linha sequer. Ajustes nessa fase são rápidos — depois de aprovado, seguimos pro código.</p>
+                        <ul class="chips"><li>Protótipo navegável</li><li>Rodada de ajustes</li></ul>
+                    </li>
+                    <li class="step">
+                        <div class="step-head"><span class="step-n">04</span><span class="step-time">a combinar</span></div>
+                        <h3>Desenvolvimento</h3>
+                        <p>Código limpo em HTML, CSS e JavaScript puro, construído mobile-first — sem frameworks pesados que deixam o site lento.</p>
+                        <ul class="chips"><li>Site responsivo e otimizado</li><li>Atualizações periódicas</li></ul>
+                    </li>
+                    <li class="step">
+                        <div class="step-head"><span class="step-n">05</span><span class="step-time">1–2 dias</span></div>
+                        <h3>Testes &amp; Ajustes Finos</h3>
+                        <p>Performance, responsividade e compatibilidade entre navegadores — reviso tudo antes de qualquer coisa ir ao ar com o seu nome nela.</p>
+                        <ul class="chips"><li>Checklist de performance</li><li>Testes em múltiplos dispositivos</li></ul>
+                    </li>
+                    <li class="step">
+                        <div class="step-head"><span class="step-n">06</span><span class="step-time">contínuo</span></div>
+                        <h3>Entrega &amp; Suporte</h3>
+                        <p>Deploy, domínio configurado e acompanhamento direto comigo depois do lançamento — sem intermediário, sem ticket, sem espera.</p>
+                        <ul class="chips"><li>Deploy e configuração</li><li>Suporte pós-entrega</li></ul>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ══════════════ ALÉM DA TELA ══════════════ -->
+        <section class="sec white beyond" id="alem-da-tela">
+            <div class="wrap">
+                <header class="sec-head center">
+                    <p class="eyebrow rv">Um pouco além do código</p>
+                    <h2 class="h-lg rv">Tem muita coisa acontecendo<br><span class="dim">fora da tela.</span></h2>
+                    <p class="lead rv">Tecnologia é uma parte importante do que faço. Mas minha história também acontece em outros lugares: nas relações que construo, nos projetos coletivos, na cultura e nas experiências que me atravessam.</p>
+                </header>
+
+                <div class="chapters">
+                    <!-- trajetória -->
+                    <article class="chapter c-light">
+                        <div class="chapter-top"><span>Trajetória</span><span>Desde 2016</span></div>
+                        <div class="chapter-body">
+                            <div>
+                                <p class="chapter-label">Um começo que continua</p>
+                                <h3>Antes de pensar em projetos, aprendi sobre pessoas.</h3>
+                            </div>
+                            <div class="chapter-copy">
+                                <p>Minha participação em iniciativas educativas comunitárias começou ainda na infância, em 2016, na Casa Amarela, nome que antecedeu a atual Casa OPOCA.</p>
+                                <p>O que começou como uma experiência de participação foi ganhando novos significados. Vieram as oficinas, a tecnologia, a educação, a organização de atividades e a construção de projetos junto a outras pessoas.</p>
+                                <p>Com o tempo, entendi que fazer parte de algo também é ajudar a criar condições para que as coisas aconteçam.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-year"><span>2016</span><i></i><span>até aqui</span></div>
+                    </article>
+
+                    <!-- OPOCA -->
+                    <article class="chapter c-black">
+                        <div class="chapter-top"><span>Trabalho coletivo</span><span>Educação, produção e integração</span></div>
+                        <div class="chapter-body">
+                            <div>
+                                <p class="chapter-label">Casa OPOCA</p>
+                                <h3>Nem tudo que construo acontece sozinho.</h3>
+                            </div>
+                            <div class="chapter-copy">
+                                <p>A Casa OPOCA ocupa um espaço importante na minha trajetória. É onde educação, comunidade e realização de projetos se encontram.</p>
+                                <p>Hoje, minha atuação passa pela Coordenação de Produção e Integração: planejamento, acompanhamento, organização de processos e articulação entre pessoas e ideias.</p>
+                                <p>Também é um espaço de aprendizado constante, onde desenvolvo um olhar que vai muito além da tecnologia.</p>
+                                <a class="more" href="https://opoca.org" target="_blank" rel="noopener noreferrer">Conheça a Casa OPOCA</a>
+                            </div>
+                        </div>
+                        <blockquote class="chapter-quote">Projetos ganham forma quando pessoas diferentes encontram um jeito de construir juntas.</blockquote>
+                    </article>
+
+                    <!-- cultura -->
+                    <article class="chapter c-light">
+                        <div class="chapter-top"><span>Cultura e expressão</span><span>Fora do expediente</span></div>
+                        <div class="chapter-body">
+                            <div>
+                                <p class="chapter-label">Outro tipo de ritmo</p>
+                                <h3>Também existe vida no compasso.</h3>
+                            </div>
+                            <div class="chapter-copy">
+                                <p>A música e a cultura também fazem parte de quem sou. O batuque é uma forma de expressão, encontro e conexão com algo que não precisa ser traduzido em linhas de código.</p>
+                                <p>É mais uma daquelas experiências que ampliam meu olhar sobre o mundo e sobre as pessoas.</p>
+                            </div>
+                        </div>
+                        <div class="chapter-note">
+                            <svg class="note" viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="21" cy="47" rx="10" ry="7.5" transform="rotate(-22 21 47)" stroke="currentColor" stroke-width="2.4"/><path d="M30.2 43.4V11.5l19.3 9.2v11.3L30.2 22.8" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+                            <span>Tecnologia, cultura e gente.</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ending">
+                    <p class="eyebrow rv">E isso é só uma parte da história</p>
+                    <h3 class="h-lg rv">No fim, não quero construir<br>apenas coisas que <span class="dim">funcionam.</span></h3>
+                    <p class="lead rv">Quero participar de coisas que façam sentido. No digital, na comunidade e em tudo aquilo que ainda estou descobrindo pelo caminho.</p>
+                    <p class="rv"><a class="btn" href="#contato-section">Vamos conversar</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ DEPOIMENTOS ══════════════ -->
+        <section class="sec light" id="testimonials">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="eyebrow rv">O que dizem</p>
+                    <h2 class="h-lg rv">Palavras de quem<br><span class="dim">esteve do outro lado.</span></h2>
+                </header>
+
+                <div class="quotes">
+                    <figure class="quote rv">
+                        <blockquote>“Fazer o site da Dança Divina com o Kaique foi uma experiência muito especial, devido à escuta e sensibilidade da parte dele, que conseguiu sintetizar e traduzir perfeitamente em palavras e imagens a profundidade do meu trabalho.”</blockquote>
+                        <figcaption><strong>Bárbara Nunes</strong><span>Cliente · Dança Divina</span></figcaption>
+                    </figure>
+                    <figure class="quote rv" style="--d:.08s">
+                        <blockquote>“Mais do que desenvolver o projeto, o Kaique se preocupou em entender o problema e encontrar uma solução que realmente fizesse sentido.”</blockquote>
+                        <figcaption><strong>Marcos &amp; Sarah</strong><span>Cliente · Bucchino Autorale</span></figcaption>
+                    </figure>
+                    <figure class="quote rv" style="--d:.16s">
+                        <blockquote>“Trabalhar com o Kaique foi perceber que tecnologia também pode ser simples, humana e próxima das pessoas.”</blockquote>
+                        <figcaption><strong>Gustavo Collins</strong><span>Cliente · Collins Fotografia</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ PERGUNTAS ══════════════ -->
+        <section class="sec white" id="faq">
+            <div class="wrap faq">
+                <header class="faq-side">
+                    <p class="eyebrow rv">FAQ</p>
+                    <h2 class="h-lg rv">Perguntas<br><span class="dim">frequentes.</span></h2>
+                </header>
+
+                <div class="faq-list">
+                    <div class="faq-item rv">
+                        <button type="button" class="faq-q" aria-expanded="false"><span>Quanto custa um projeto?</span><i aria-hidden="true"></i></button>
+                        <div class="faq-a"><div><p>Varia conforme o escopo — um site institucional simples custa diferente de uma loja virtual ou um sistema sob medida. Prefiro não chutar valores aqui: responda o formulário de orçamento abaixo e te mando uma proposta real, personalizada pro seu caso.</p></div></div>
+                    </div>
+                    <div class="faq-item rv">
+                        <button type="button" class="faq-q" aria-expanded="false"><span>Quanto tempo leva pra ficar pronto?</span><i aria-hidden="true"></i></button>
+                        <div class="faq-a"><div><p>Landing pages e sites institucionais costumam ser mais rápidos; lojas virtuais e sistemas exigem mais tempo de planejamento e testes. No orçamento você já me conta o prazo que precisa, e eu digo se é viável antes de começarmos.</p></div></div>
+                    </div>
+                    <div class="faq-item rv">
+                        <button type="button" class="faq-q" aria-expanded="false"><span>Você atende clientes fora de São Miguel Arcanjo?</span><i aria-hidden="true"></i></button>
+                        <div class="faq-a"><div><p>Sim, atendo remotamente qualquer cidade do Brasil. Todo o processo — briefing, aprovações e entrega — funciona tranquilamente à distância, com contato direto comigo por WhatsApp.</p></div></div>
+                    </div>
+                    <div class="faq-item rv">
+                        <button type="button" class="faq-q" aria-expanded="false"><span>O site funciona bem no celular?</span><i aria-hidden="true"></i></button>
+                        <div class="faq-a"><div><p>Sempre. Todo projeto que desenvolvo é pensado mobile-first — ou seja, a experiência no celular vem antes da versão desktop, não como um ajuste depois.</p></div></div>
+                    </div>
+                    <div class="faq-item rv">
+                        <button type="button" class="faq-q" aria-expanded="false"><span>Preciso já ter os textos e imagens prontos?</span><i aria-hidden="true"></i></button>
+                        <div class="faq-a"><div><p>Não é obrigatório. Se você já tiver esse material, ótimo — agiliza o processo. Se não tiver, te ajudo a organizar o que é essencial pra colocar o projeto de pé.</p></div></div>
+                    </div>
+                    <div class="faq-item rv">
+                        <button type="button" class="faq-q" aria-expanded="false"><span>E depois que o site vai ao ar, acaba o suporte?</span><i aria-hidden="true"></i></button>
+                        <div class="faq-a"><div><p>Não. Ajustes finos e acompanhamento após o lançamento fazem parte do processo — o contato direto comigo continua depois da entrega, sem intermediários.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ ORÇAMENTO ══════════════ -->
+        <section class="sec dark budget" id="budget-section">
+            <div class="wrap">
+                <header class="sec-head center">
+                    <p class="eyebrow rv">Orçamento · primeiro passo</p>
+                    <h2 class="h-lg rv">Enquanto você pensa,<br><span class="dim">alguém já está na sua frente.</span></h2>
+                </header>
+
+                <div class="budget-grid">
+                    <div class="budget-copy rv">
+                        <p>Um site lento, feio ou sem cara nenhuma afasta cliente antes mesmo de você abrir a boca — a primeira impressão já aconteceu, e ela foi ruim. Eu entro exatamente aí: pra que essa primeira impressão já seja a certa.</p>
+                        <p>Responda 4 perguntas rápidas e receba uma proposta personalizada direto no seu WhatsApp — sem formulário burocrático, sem espera.</p>
+                        <ul class="ticks">
+                            <li>Resposta rápida</li>
+                            <li>Atendimento direto comigo</li>
+                            <li>Solução sob medida</li>
+                        </ul>
+                        <p class="budget-note">Não entrego só um site. Entrego a versão do seu negócio que você queria mostrar desde o início.</p>
+                    </div>
+
+                    <form class="bform rv" id="bform" novalidate>
+                        <div class="bform-top">
+                            <span class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                            <span class="bform-count" id="bCount" aria-live="polite">01 / 04</span>
+                        </div>
+
+                        <div class="bstep active" data-step="1">
+                            <h3>O que você precisa?</h3>
+                            <div class="opts">
+                                <button type="button" class="opt" data-k="servico" data-v="Site">Site</button>
+                                <button type="button" class="opt" data-k="servico" data-v="Loja Virtual">Loja Virtual</button>
+                                <button type="button" class="opt" data-k="servico" data-v="Sistema">Sistema</button>
+                                <button type="button" class="opt" data-k="servico" data-v="Manutenção de Hardware">Manutenção de Hardware</button>
+                            </div>
+                        </div>
+
+                        <div class="bstep" data-step="2">
+                            <h3>Pra quando você precisa?</h3>
+                            <div class="opts">
+                                <button type="button" class="opt" data-k="prazo" data-v="Urgente">Urgente</button>
+                                <button type="button" class="opt" data-k="prazo" data-v="Até 30 dias">Até 30 dias</button>
+                                <button type="button" class="opt" data-k="prazo" data-v="Sem pressa">Sem pressa</button>
+                            </div>
+                            <div class="brow"><button type="button" class="blink" data-back>Voltar</button></div>
+                        </div>
+
+                        <div class="bstep" data-step="3">
+                            <h3>Orçamento aproximado <span class="opt-note">(opcional)</span></h3>
+                            <label class="field"><span class="sr-only">Orçamento aproximado</span><input type="text" id="orcamento" placeholder="Ex: até R$ 1.500" autocomplete="off"></label>
+                            <div class="brow"><button type="button" class="blink" data-back>Voltar</button><button type="button" class="btn sm" data-next>Continuar</button></div>
+                        </div>
+
+                        <div class="bstep" data-step="4">
+                            <h3>Seus dados</h3>
+                            <label class="field"><span class="sr-only">Seu nome</span><input type="text" id="nome" placeholder="Seu nome" autocomplete="name"></label>
+                            <label class="field"><span class="sr-only">WhatsApp ou e-mail</span><input type="text" id="contato" placeholder="WhatsApp ou Email" autocomplete="off"></label>
+                            <label class="field"><span class="sr-only">Detalhes do projeto</span><textarea id="detalhes" rows="3" placeholder="Detalhe seu projeto..."></textarea></label>
+                            <p class="bform-err" id="bErr" role="alert" hidden>Conte pelo menos seu nome e como posso te chamar de volta.</p>
+                            <div class="brow"><button type="button" class="blink" data-back>Voltar</button><button type="button" class="btn sm" data-send>Enviar no WhatsApp</button></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ CONTATO ══════════════ -->
+        <section class="sec dark contact" id="contato-section">
+            <div class="wrap">
+                <p class="contact-lead rv">Para conversar, colaborar ou começar um projeto:</p>
+                <a class="contact-mail rv" href="mailto:kaiquelopes.dev@gmail.com">kaiquelopes.dev@gmail.com</a>
+                <ul class="contact-links rv">
+                    <li><a href="https://api.whatsapp.com/send?phone=5515996916423&amp;text=Ol%C3%A1!%20Vim%20pelo%20site!" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                    <li><a href="https://www.linkedin.com/in/kaique-lopes-779450263/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://github.com/oKaiquelopes" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://www.instagram.com/kaique.exe/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="docs/Kaique-Lopes-CV.pdf" target="_blank" rel="noopener noreferrer" data-cv-open aria-haspopup="dialog">Currículo (PDF)</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ══════════════ RODAPÉ ══════════════ -->
+    <footer class="foot dark">
+        <div class="wrap">
+            <div class="foot-top">
+                <p class="foot-say">Código, design e educação na mesma história. <span class="dim">Se faz sentido para o seu projeto, vamos conversar.</span></p>
+                <a class="btn" href="https://api.whatsapp.com/send?phone=5515996916423&amp;text=Ol%C3%A1%21%20Vim%20pelo%20site%21" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+            </div>
+
+            <div class="foot-cols">
+                <nav aria-label="Rodapé"><h2>Navegar</h2><ul>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#processo">Processo</a></li>
+                    <li><a href="#budget-section">Orçamento</a></li>
+                    <li><a href="#contato-section">Contato</a></li></ul></nav>
+                <div><h2>Contato</h2><ul>
+                    <li><a href="mailto:kaiquelopes.dev@gmail.com">E-mail</a></li>
+                    <li><a href="https://api.whatsapp.com/send?phone=5515996916423&amp;text=Ol%C3%A1%21%20Vim%20pelo%20site%21" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+                    <li><a href="docs/Kaique-Lopes-CV.pdf" target="_blank" rel="noopener noreferrer" data-cv-open aria-haspopup="dialog">Currículo (PDF)</a></li></ul></div>
+                <div><h2>Redes</h2><ul>
+                    <li><a href="https://www.linkedin.com/in/kaique-lopes-779450263/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                    <li><a href="https://github.com/oKaiquelopes" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://www.instagram.com/kaique.exe/" target="_blank" rel="noopener noreferrer">Instagram</a></li></ul></div>
+            </div>
+
+            <div class="foot-end">
+                <span>© 2026 Kaique Lopes · Lopes Tecnologia</span>
+                <span>São Miguel Arcanjo, SP · <time data-clock>--:--</time></span>
+                <a href="#home">Voltar ao topo</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ══════════════ MODAL DE PROJETO ══════════════ -->
+    <dialog class="pm" id="projModal" aria-labelledby="pmTitle" aria-describedby="pmTagline">
+        <button type="button" class="pm-x" data-pm-close aria-label="Fechar">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="pm-scroll">
+            <figure class="pm-shot"><img id="pmShot" alt="" decoding="async"></figure>
+            <div class="pm-body">
+                <p class="pm-eyebrow" id="pmEyebrow"></p>
+                <h3 class="pm-title" id="pmTitle"></h3>
+                <p class="pm-tagline" id="pmTagline"></p>
+
+                <div class="pm-cols">
+                    <div class="pm-col" role="group" aria-labelledby="pmAboutH">
+                        <h4 class="pm-h" id="pmAboutH">O projeto</h4>
+                        <p class="pm-about" id="pmAbout"></p>
+                    </div>
+                    <div class="pm-col" role="group" aria-labelledby="pmExpH">
+                        <h4 class="pm-h" id="pmExpH">O que explorei</h4>
+                        <ul class="pm-list" id="pmList"></ul>
+                    </div>
+                </div>
+
+                <ul class="pm-tags" id="pmTags" aria-label="Tecnologias usadas"></ul>
+
+                <div class="pm-actions">
+                    <a class="btn" id="pmCta" target="_blank" rel="noopener noreferrer">Ver projeto no ar</a>
+                    <button type="button" class="more as-btn" data-pm-close>Voltar aos projetos</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ══════════════ VISUALIZADOR DE CV ══════════════ -->
+    <dialog class="cvm" id="cvModal" data-src="docs/Kaique-Lopes-CV.pdf" aria-labelledby="cvTitle">
+        <header class="cvm-bar">
+            <div class="cvm-id">
+                <p class="cvm-eyebrow">Currículo · <span id="cvPage">PDF</span></p>
+                <h3 class="cvm-title" id="cvTitle">Kaique Lopes</h3>
+            </div>
+            <div class="cvm-tools">
+                <button type="button" class="cvm-ic" id="cvZoomOut" aria-label="Diminuir zoom" disabled>
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <button type="button" class="cvm-ic" id="cvZoomIn" aria-label="Aumentar zoom">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+                <button type="button" class="cvm-ic" data-cv-close aria-label="Fechar visualizador">
+                    <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <div class="cvm-body" id="cvBody" tabindex="0" role="region" aria-label="Pré-visualização do currículo">
+            <div class="cvm-pages" id="cvPages"></div>
+            <div class="cvm-state" id="cvState" role="status">
+                <span class="cvm-spin" aria-hidden="true"></span>
+                <p id="cvStateMsg">Carregando currículo…</p>
+                <button type="button" class="cvm-retry" id="cvRetry" hidden>Tentar de novo</button>
+            </div>
+        </div>
+
+        <footer class="cvm-foot">
+            <a class="btn sm" id="cvDownload" href="docs/Kaique-Lopes-CV.pdf" download="Kaique-Lopes-CV.pdf">
+                <span class="cvm-dl-label" aria-live="polite">Baixar PDF</span>
+            </a>
+            <a class="more" href="docs/Kaique-Lopes-CV.pdf" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
+        </footer>
+    </dialog>
+
+    <!-- ══════════════ PALETA DE COMANDOS (Ctrl/⌘ + K) ══════════════ -->
+    <div class="cmdk" id="cmdk" aria-hidden="true">
+        <div class="cmdk-backdrop" data-cmdk-close></div>
+        <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+            <div class="cmdk-search">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <input id="cmdkInput" class="cmdk-input" type="text" placeholder="O que você procura?" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdkList" aria-autocomplete="list" aria-label="Buscar comando">
+                <button type="button" class="cmdk-esc" data-cmdk-close tabindex="-1" aria-label="Fechar">esc</button>
+            </div>
+            <div class="cmdk-list" id="cmdkList" role="listbox" aria-label="Comandos"></div>
+            <div class="cmdk-foot" aria-hidden="true">
+                <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
+                <span><kbd>↵</kbd> selecionar</span>
+                <span><kbd>esc</kbd> fechar</span>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
