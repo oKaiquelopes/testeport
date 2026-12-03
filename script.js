@@ -199,8 +199,20 @@
     }
     const clearChapters = () => chapters.forEach(c => { c.style.removeProperty('--sc'); c.style.removeProperty('--br'); });
 
+    const projSec = $('#projetos'), chaptersWrap = $('.chapters');
+    const near = (el, m = 240) => {
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > -m && r.top < window.innerHeight + m;
+    };
+
     let ticking = false;
-    const frame = () => { ticking = false; frameNav(); framePin(); frameProcess(); frameTiles(); frameChapters(); };
+    const frame = () => {
+        ticking = false;
+        frameNav(); framePin(); frameProcess();
+        if (near(projSec)) frameTiles();
+        if (near(chaptersWrap)) frameChapters();
+    };
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
     const remeasure = () => { if (activeLink || hoverLink) pillTo(hoverLink || activeLink); onScroll(); };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -254,7 +266,7 @@
         if (!form) return;
         const data = { servico: '', prazo: '' };
         const panels = $$('.bstep', form), bars = $$('.bar i', form), count = $('#bCount'), err = $('#bErr');
-        let step = 1;
+        let step = 1, ready = false;
 
         function go(n) {
             step = clamp(n, 1, 4);
@@ -262,6 +274,10 @@
             bars.forEach((b, i) => b.classList.toggle('on', i < step));
             count.textContent = '0' + step + ' / 04';
             if (err) err.hidden = true;
+            if (ready) {   // teclado/leitor de tela: leva o foco para o novo passo
+                const h = $('.bstep.active h3', form);
+                if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+            }
         }
         function send() {
             const val = id => ($('#' + id).value || '').trim();
@@ -276,7 +292,7 @@
                 '\nOrçamento: ' + (val('orcamento') || 'Não informado') +
                 '\nNome: ' + nome +
                 '\nContato: ' + contato +
-                '\nDetalhes: ' + val('detalhes');
+                '\nDetalhes: ' + (val('detalhes') || 'Não informado');
             window.open('https://api.whatsapp.com/send?phone=5515996916423&text=' + encodeURIComponent(msg), '_blank', 'noopener');
         }
 
@@ -285,7 +301,8 @@
             if (opt) {
                 data[opt.dataset.k] = opt.dataset.v;
                 $$('.opt', opt.parentElement).forEach(o => o.classList.toggle('chosen', o === opt));
-                setTimeout(() => go(step + 1), 280);
+                const from = step;   // clique duplo não pula etapa
+                setTimeout(() => { if (step === from) go(from + 1); }, 280);
                 return;
             }
             if (e.target.closest('[data-back]')) go(step - 1);
@@ -296,7 +313,16 @@
             e.preventDefault();
             if (step === 3) go(4); else if (step === 4) send();
         });
+        // Enter avança (o formulário não tem botão de envio nativo)
+        form.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' || e.isComposing || e.target.tagName === 'TEXTAREA') return;
+            const id = e.target.id;
+            if (id === 'orcamento') { e.preventDefault(); go(4); }
+            else if (id === 'nome') { e.preventDefault(); $('#contato').focus(); }
+            else if (id === 'contato') { e.preventDefault(); $('#detalhes').focus(); }
+        });
         go(1);
+        ready = true;
     })();
 
     /* ───────── projetos: modal de detalhe ───────── */
@@ -771,6 +797,7 @@
         }
         function open() {
             if ($('dialog[open]')) return;
+            setMenu(false);
             lastFocus = document.activeElement;
             input.value = '';
             render();
@@ -790,6 +817,7 @@
             if (e.key === 'ArrowDown') { e.preventDefault(); setActive((active + 1) % items.length, true); }
             else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((active - 1 + items.length) % items.length, true); }
             else if (e.key === 'Enter') { e.preventDefault(); run(active); }
+            else if (e.key === 'Tab') e.preventDefault();   // foco fica preso no campo de busca
         });
         el.addEventListener('click', e => { if (e.target.closest('[data-cmdk-close]')) close(); });
         document.addEventListener('click', e => { if (e.target.closest('[data-cmdk-open]')) open(); });
@@ -803,6 +831,9 @@
             }
         });
     })();
+
+    /* ───────── ano do rodapé ───────── */
+    $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
     /* ───────── relógio (São Paulo) ───────── */
     (function clock() {
